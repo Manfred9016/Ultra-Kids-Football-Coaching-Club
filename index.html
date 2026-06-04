@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UltraKid FC</title>
+  <meta name="description" content="International-style football academy for kids in Taipei. Free trial, age-based programs, seasonal camps, shop, and more." />
+
+  <!-- Tailwind CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Playfair Display", "serif"],
+            sans: ["Inter", "ui-sans-serif", "system-ui"],
+          },
+          colors: {
+            ink: { DEFAULT: "#111111" }, /* Logo Deep Black */
+            light: { DEFAULT: "#f9fafb" },
+            accent: {
+              orange: "#FF6600", /* Uniform Vibrant Orange */
+              white: "#ffffff",
+              red: "#A92425",    /* Logo Dark Red */
+              gold: "#D4A336"    /* Logo Gold */
+            }
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(0,0,0,.08)",
+          },
+          backgroundImage: {
+            hero: "linear-gradient(rgba(17,24,39,.55),rgba(17,24,39,.75)), url('assets-images/back-tip.jpg')",
+          },
+          animation: {
+            fadeInUp: 'fadeInUp .8s ease-out both',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .parallax { background-attachment: fixed; background-position: center; background-size: cover; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: all .6s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index: 60; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+    .audio-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 70; }
+    .clay-card {
+        background: #ffffff;
+        border-radius: 1.5rem; /* 24px rounded corners */
+        /* This creates the soft 3D pop-out effect */
+        box-shadow: 
+          8px 8px 16px rgba(17, 24, 39, 0.06), 
+          -8px -8px 16px rgba(255, 255, 255, 0.8),
+          inset 2px 2px 4px rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+      }
+
+      .clay-card:hover {
+        transform: translateY(-5px); /* Lifts up slightly on hover */
+        box-shadow: 
+          12px 12px 20px rgba(17, 24, 39, 0.08), 
+          -12px -12px 20px rgba(255, 255, 255, 0.9),
+          inset 2px 2px 4px rgba(255, 255, 255, 0.9);
+      }
+  </style>
+</head>
+<body class="bg-light text-ink selection:bg-accent.gold/20">
+  <!-- Top announcement (CFT-style Free Trial ribbon) -->
+  <div class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 text-center text-sm">
+      <span class="font-semibold">Sign up to get a free trial class!</span>
+      <a href="#contact" class="ml-2 inline-flex items-center gap-1 rounded-full bg-accent.blue text-white px-3 py-1 hover:bg-blue-700">Free Trial</a>
+    </div>
+    <!-- tricolor divider -->
+    <div class="h-1 w-full grid grid-cols-3">
+      <div class="bg-accent-orange"></div>
+      <div class="bg-accent-gold"></div>
+      <div class="bg-accent-red"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full ring-2 ring-offset-2 ring-accent.blue overflow-hidden">
+          <img src="assets-images\logo-academy.jpg" alt="Club crest" class="w-full h-full object-cover"/>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-lg">UltraKid FC</div>
+          <div class="text-xs opacity-70">International Academy — Taipei</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 font-medium">
+        <a href="#About" class="hover:text-accent.blue">About</a>
+        <a href="#programs" class="hover:text-accent.blue">Programs</a>
+        <a href="#camps" class="hover:text-accent.blue">Camps</a>
+        <a href="#gallery" class="hover:text-accent.blue">Gallery</a>
+        <a href="#shop" class="hover:text-accent.blue">Shop</a>
+        <a href="#contact" class="hover:text-accent.blue">Contact</a>
+        <a href="#contact" class="ml-2 inline-flex items-center rounded-full bg-accent.gold text-ink px-4 py-2 shadow-soft hover:bg-yellow-300">Book Free Trial</a>
+      </nav>
+      <button id="navToggle" class="md:hidden inline-flex items-center p-2 rounded-md border" aria-label="Open menu">☰</button>
+    </div>
+    <div id="mobileNav" class="md:hidden hidden border-t">
+      <nav class="px-4 py-3 grid gap-3">
+        <a href="#about" class="hover:text-accent.blue">About</a>
+        <a href="#programs" class="hover:text-accent.blue">Programs</a>
+        <a href="#camps" class="hover:text-accent.blue">Camps</a>
+        <a href="#gallery" class="hover:text-accent.blue">Gallery</a>
+        <a href="#shop" class="hover:text-accent.blue">Shop</a>
+        <a href="#contact" class="hover:text-accent.blue">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (mix: CFT's editorial hero + your parallax) -->
+            <div class="animate-fadeInUp">
+            <span class="text-accent-gold font-bold tracking-[.25em] uppercase text-sm mb-4 block">
+              Welcome to UltraKid FC
+            </span>
+            <h1 class="font-display text-5xl md:text-7xl leading-tight text-white mb-6">
+              Developing Confident <br/>
+              <span class="text-accent-blue">Footballers.</span>
+            </h1>
+            <p class="text-white/90 text-lg md:text-xl max-w-xl mb-8">
+              International football academy in Taipei for children aged 3–12. Professional coaching focused on safety, learning, and enjoyment.
+            </p>
+            
+            <div class="flex flex-wrap gap-4 mt-8">
+              <a href="#contact" class="bg-accent-gold text-ink px-8 py-4 rounded-full font-bold hover:bg-yellow-400 transition-colors shadow-lg">
+                Book Free Trial
+              </a>
+              <a href="#programs" class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/30 transition-colors">
+                Explore Programs
+              </a>
+            </div>
+          </div>
+          <a href="#programs" class="inline-flex items-center gap-2 rounded-full bg-accent.gold text-ink px-6 py-3 shadow-soft hover:bg-yellow-300 font-semibold">Explore Programs</a>
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 hover:bg-white hover:text-ink">Book a Free Trial</a>
+        </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-2xl p-5 md:p-8 shadow-soft">
+        <div class="text-sm uppercase tracking-wide opacity-90">Next Camp Starts In</div>
+        <div class="grid grid-cols-4 gap-3 mt-4">
+          <div class="bg-white/10 rounded-xl p-4 text-center">
+            <div id="d" class="text-3xl md:text-4xl font-semibold">00</div>
+            <div class="text-xs opacity-80">Days</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 text-center">
+            <div id="h" class="text-3xl md:text-4xl font-semibold">00</div>
+            <div class="text-xs opacity-80">Hours</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 text-center">
+            <div id="m" class="text-3xl md:text-4xl font-semibold">00</div>
+            <div class="text-xs opacity-80">Minutes</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 text-center">
+            <div id="s" class="text-3xl md:text-4xl font-semibold">00</div>
+            <div class="text-xs opacity-80">Seconds</div>
+          </div>
+        </div>
+        <p class="text-sm mt-3 opacity-90">Winter Season 2026 • Taipei</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT (CFT tone) -->
+  <section id="about" class="py-20 bg-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="order-2 lg:order-1">
+          <h2 class="font-display text-3xl md:text-4xl">About Us</h2>
+          <p class="mt-4 text-lg leading-relaxed">Founded in 2019 in Taipei, Ultra Kids is an international-style football academy. Our programs are built on three pillars: <span class="font-semibold">safety</span>, <span class="font-semibold">learning</span>, and <span class="font-semibold">enjoyment</span>. We help children grow as confident, creative players who love being part of a team.</p>
+          <div class="mt-6 grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-light">
+              <div class="text-sm font-semibold text-accent.blue">Mission</div>
+              <p class="text-sm mt-1 opacity-80">Inspire healthy, happy players through great coaching.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-light">
+              <div class="text-sm font-semibold text-accent.blue">Vision</div>
+              <p class="text-sm mt-1 opacity-80">Make quality football accessible to every kid in Taipei.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-light">
+              <div class="text-sm font-semibold text-accent.blue">Values</div>
+              <p class="text-sm mt-1 opacity-80">Teamwork, respect, creativity, and resilience.</p>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2">
+          <img src="assets-images\back-tip.jpg" alt="Kids football training" class="w-full h-80 md:h-[28rem] object-cover rounded-2xl shadow-soft"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACH (from your original) -->
+  <section id="coach" class="py-20">
+    <div class="mx-auto max-w-6xl px-6 text-center">
+      <h2 class="font-display text-3xl md:text-4xl">Meet the Head Coach</h2>
+      <p class="mt-2 opacity-80">Led by experienced and passionate coaching staff…</p>
+      <div class="mt-10 max-w-md mx-auto bg-white rounded-2xl p-6 shadow-soft reveal">
+        <img src="1000020468.jpg" alt="Head Coach" class="rounded-xl w-full h-80 object-cover object-top"/>
+        <h3 class="font-display text-2xl mt-4"> Eugenio Mayorga</h3>
+        <p class="opacity-80 font-semibold text-accent.gold">Head Coach & Founder</p>
+        <p class="mt-2 text-sm opacity-70">10+ years of playing and coaching experience. Modern training with a focus on character and sportsmanship.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS (CFT age bands + your card style) -->
+  <section id="programs" class="py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 class="font-display text-3xl md:text-4xl text-center">Our Programs</h2>
+      <p class="text-center opacity-80 mt-2 max-w-3xl mx-auto">A structured pathway from the first kick to competitive play.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mt-10">
+        <div class="clay-card p-8 reveal">
+  <div class="text-xs font-bold text-accent-blue tracking-wide mb-2">AGE 3–4</div>
+  <h3 class="font-display text-2xl font-bold mt-1">Kindy</h3>
+  <p class="mt-3 opacity-80 text-sm">Movement, balance, and ball fun.</p>
+</div>
+        <div class="clay-card p-8 reveal">
+  <div class="text-xs font-bold text-accent-blue tracking-wide mb-2">AGE 5–6</div>
+  <h3 class="font-display text-2xl font-bold mt-1">U6</h3>
+  <p class="mt-3 opacity-80 text-sm">Core skills and teamwork.</p>
+</div>
+        <div class="clay-card p-8 reveal">
+  <div class="text-xs font-bold text-accent-blue tracking-wide mb-2">AGE 7–8</div>
+  <h3 class="font-display text-2xl font-bold mt-1">U8</h3>
+  <p class="mt-3 opacity-80 text-sm">Technique + decision-making.</p>
+</div>
+        <div class="clay-card p-8 reveal">
+  <div class="text-xs font-bold text-accent-blue tracking-wide mb-2">AGE 9–10</div>
+  <h3 class="font-display text-2xl font-bold mt-1">U10</h3>
+  <p class="mt-3 opacity-80 text-sm">Game understanding and fitness.</p>
+</div>
+        <div class="clay-card p-8 reveal">
+  <div class="text-xs font-bold text-accent-blue tracking-wide mb-2">AGE 11–12</div>
+  <h3 class="font-display text-2xl font-bold mt-1">U12</h3>
+  <p class="mt-3 opacity-80 text-sm">Advanced drills and tactics.</p>
+</div>
+        <div class="clay-card p-8 reveal">
+  <div class="text-xs font-bold text-accent-blue tracking-wide mb-2">INVITE</div>
+  <h3 class="font-display text-2xl font-bold mt-1">Elite</h3>
+  <p class="mt-3 opacity-80 text-sm">High-intensity sessions & tournaments.</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPS (CFT-styled seasons) (dice Eo que lo cambiemos a Seasonal Events summercamp winter camp navidad, torneos y halloween)-->
+  <section id="camps" class="py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Seasonal Events</h2>
+          <p class="mt-4 text-lg opacity-90">Multisports camps during school breaks led by our international staff. Maximum participation, good sportsmanship, and above all, FUN!</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white shadow-soft">
+              <div class="text-sm font-semibold text-accent.blue">Summer Camps</div>
+              <p class="text-sm opacity-80 mt-1">June–July • Taipei — Weekly sessions</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white shadow-soft">
+              <div class="text-sm font-semibold text-accent.blue">Easter Camp</div>
+              <p class="text-sm opacity-80 mt-1">Spring break • 5-day program</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white shadow-soft">
+              <div class="text-sm font-semibold text-accent.blue">Winter Camp</div>
+              <p class="text-sm opacity-80 mt-1">Early January • 5-day program</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white shadow-soft">
+              <div class="text-sm font-semibold text-accent.blue">Fall Camp</div>
+              <p class="text-sm opacity-80 mt-1">Autumn break • Skills + games</p>
+            </div>
+          </div>
+          <a href="#contact" class="inline-block mt-6 rounded-full bg-accent.gold text-ink px-6 py-3 shadow-soft hover:bg-yellow-300 font-semibold">Get Dates & Register</a>
+        </div>
+        <div>
+          <img src="assets-images\fun-games.jpg" alt="Kids at football camp" class="w-full h-80 md:h-[28rem] object-cover rounded-2xl shadow-soft"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (your lightbox) -->
+  <section id="gallery" class="py-20 bg-light">
+  <div class="mx-auto max-w-7xl px-6">
+    <h2 class="font-display text-4xl text-center font-bold mb-10">Action Gallery</h2>
+    
+    <div class="swiper mySwiper rounded-2xl overflow-hidden shadow-2xl">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="assets-images/torneo-2.jpg" class="w-full h-[500px] object-cover" /></div>
+        <div class="swiper-slide"><img src="assets-images/fun-games.jpg" class="w-full h-[500px] object-cover" /></div>
+        <div class="swiper-slide"><img src="assets-images/Torneo-3.jpg" class="w-full h-[500px] object-cover" /></div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+  <!-- VIDEO (from your site) -->
+  <section id="video" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="font-display text-3xl md:text-4xl text-center">Training in Action</h2>
+      <p class="text-center opacity-80 mt-2">Watch highlights from a session.</p>
+      <div class="mt-8 shadow-soft rounded-2xl overflow-hidden">
+        <div class="relative h-0" style="padding-bottom: 56.25%">
+          <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/cjo_q_V4V_A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP (CFT-inspired) -->
+  <section id="shop" class="py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 class="font-display text-3xl md:text-4xl text-center">Club Kit & Merch</h2>
+      <p class="text-center opacity-80 mt-2">Uniform, socks, and raincoat — ready to pre‑order.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-light rounded-2xl p-4 shadow-soft">
+          <img src="1000020469.jpg" alt="Club kit" class="w-full h-48 object-cover rounded-xl"/>
+          <div class="mt-4 flex items-baseline justify-between">
+            <div>
+              <div class="font-semibold">Club Kit</div>
+              <div class="text-sm opacity-70">Jersey + Shorts</div>
+            </div>
+            <div class="font-semibold">NT$1,000</div>
+          </div>
+          <button class="mt-3 w-full rounded-xl bg-accent-orange text-white py-2 hover:bg-blue-700">Order</button>
+        </div>
+        <div class="bg-light rounded-2xl p-4 shadow-soft">
+          <img src="1000020471.jpg" alt="Socks" class="w-full h-48 object-cover rounded-xl"/>
+          <div class="mt-4 flex items-baseline justify-between">
+            <div>
+              <div class="font-semibold">Socks</div>
+              <div class="text-sm opacity-70">One pair</div>
+            </div>
+            <div class="font-semibold">NT$250</div>
+          </div>
+          <button class="mt-3 w-full rounded-xl bg-accent-orange text-white py-2 hover:bg-blue-700">Order</button>
+        </div>
+        <div class="bg-light rounded-2xl p-4 shadow-soft">
+          <img src="1000020470.jpg" alt="Raincoat" class="w-full h-48 object-cover rounded-xl"/>
+          <div class="mt-4 flex items-baseline justify-between">
+            <div>
+              <div class="font-semibold">Raincoat</div>
+              <div class="text-sm opacity-70">Lightweight</div>
+            </div>
+            <div class="font-semibold">NT$—</div>
+          </div>
+          <button class="mt-3 w-full rounded-xl bg-accent-orange text-white py-2 hover:bg-blue-700">Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (with localStorage form) -->
+  <section id="testimonials" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="font-display text-3xl md:text-4xl text-center">What Parents & Players Say</h2>
+      <div class="mt-8 max-w-2xl mx-auto bg-light p-6 rounded-2xl shadow-soft">
+        <form id="testimonialForm" class="space-y-4">
+          <input required class="w-full border rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-accent.gold" type="text" placeholder="Your Name" id="name" />
+          <textarea required minlength="10" class="w-full border rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-accent.gold" placeholder="Your Testimonial" id="message" rows="4"></textarea>
+          <button class="w-full rounded-xl bg-ink text-white py-3 hover:opacity-90 font-semibold">Submit Testimonial</button>
+        </form>
+        <div id="comments" class="mt-6 space-y-4 max-h-96 overflow-y-auto p-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (CFT-style details + your QR) -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="mx-auto max-w-6xl px-6 text-center">
+      <h2 class="font-display text-3xl md:text-4xl">Contact & Registration</h2>
+      <p class="mt-4 text-lg max-w-2xl mx-auto opacity-80">Ready to join the team? Scan the QR code below to contact us via WhatsApp, LINE, or your preferred messenger for registration details and any questions you may have.</p>
+
+      <div class="mt-8 inline-block bg-white p-6 rounded-2xl shadow-soft">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/yourphonenumber" alt="QR Code to contact coaches" class="w-48 h-48 md:w-56 md:h-56 mx-auto rounded-lg"/>
+        <p class="mt-4 font-semibold text-ink">Scan to Get in Touch!</p>
+      </div>
+
+      <!-- Quick contact cards (editable) -->
+      <div class="mt-8 grid sm:grid-cols-3 gap-4 text-left max-w-3xl mx-auto">
+        <div class="p-4 rounded-xl bg-light">
+          <div class="text-sm font-semibold bg-accent-gold">Phone</div>
+          <div class="mt-1">-000-000</div>
+        </div>
+        <div class="p-4 rounded-xl bg-light">
+          <div class="text-sm font-semibold bg-accent-gold">Email</div>
+          <div class="mt-1">@ultrakids.tw</div>
+        </div>
+        <div class="p-4 rounded-xl bg-light">
+          <div class="text-sm font-semibold bg-accent-gold">Line ID</div>
+          <div class="mt-1">Manfred90</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (tricolor accent) -->
+  <footer class="py-10 bg-ink text-white text-center">
+    <div class="mx-auto max-w-7xl px-6">
+      <h3 class="font-display text-2xl">Ultra Kids Football Coaching Club</h3>
+      <p class="opacity-70 mt-2">Digital Presence © 2025</p>
+      <div class="mt-4 flex items-center justify-center gap-6 opacity-90">
+       <!-- Instagram QR (Now Clickable) -->
+                            <a href="https://www.instagram.com/eocards.official" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 md:gap-6 glass p-4 rounded-xl custom-tilt hover:shadow-[0_0_20px_rgba(225,48,108,0.3)] transition-all cursor-pointer block" data-tilt>
+                                <div class="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-white rounded-lg p-1 md:p-2 shadow-[0_0_15px_rgba(225,48,108,0.3)]">
+                                    <img src="Images\Qrcodeig.png" alt="Instagram QR Code" onerror="this.src='https://placehold.co/150x150/ffffff/E1306C?text=IG+QR'" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#E1306C] text-base md:text-lg flex items-center justify-center sm:justify-start gap-2 mb-1">
+                                        <i class="fa-brands fa-instagram"></i> Instagram
+                                    </h4>
+                                    <p class="text-xs md:text-sm text-gray-300">Scan or Click to follow us</p>
+                                    <p class="text-[10px] md:text-xs text-gray-500 mt-1">@Ultrakids_official</p>
+                                </div>
+                            </a>
+        <!-- Facebook QR (Now Clickable) -->
+                            <a href="https://www.facebook.com/Ultrakids" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 md:gap-6 glass p-4 rounded-xl custom-tilt hover:shadow-[0_0_20px_rgba(225,48,108,0.3)] transition-all cursor-pointer block" data-tilt>
+                                <div class="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-white rounded-lg p-1 md:p-2 shadow-[0_0_15px_rgba(225,48,108,0.3)]">
+                                    <img src="Images\Qrcodefb.png" alt="Facebook QR Code" onerror="this.src='https://placehold.co/150x150/ffffff/3b5998?text=FB+QR'" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#E1306C] text-base md:text-lg flex items-center justify-center sm:justify-start gap-2 mb-1">
+                                        <i class="fa-brands fa-facebook"></i> Facebook
+                                    </h4>
+                                    <p class="text-xs md:text-sm text-gray-300">Scan or Click to follow us</p>
+                                    <p class="text-[10px] md:text-xs text-gray-500 mt-1">@Ultrakids_official</p>
+                                </div>
+                            </a>
+         <!-- LINE QR (Now Clickable) -->
+                            <a href="https://www.line.me/ti/g/your-line-id" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 md:gap-6 glass p-4 rounded-xl custom-tilt hover:shadow-[0_0_20px_rgba(225,48,108,0.3)] transition-all cursor-pointer block" data-tilt>
+                                <div class="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-white rounded-lg p-1 md:p-2 shadow-[0_0_15px_rgba(225,48,108,0.3)]">
+                                    <img src="Images\Qrcodeline.png" alt="LINE QR Code" onerror="this.src='https://placehold.co/150x150/ffffff/3b5998?text=LINE+QR'" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#E1306C] text-base md:text-lg flex items-center justify-center sm:justify-start gap-2 mb-1">
+                                        <i class="fa-brands fa-line"></i> LINE
+                                    </h4>
+                                    <p class="text-xs md:text-sm text-gray-300">Scan or Click to follow us</p>
+                                    <p class="text-[10px] md:text-xs text-gray-500 mt-1">@Ultrakids_official</p>
+                                </div>
+                            </a>
+      </div>
+      <div class="h-1 w-full grid grid-cols-3 mt-6">
+        <div class="bg-accent.blue"></div>
+        <div class="bg-white"></div>
+        <div class="bg-accent.red"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky audio button (from your original) -->
+  <audio id="bgm" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-energy.mp3" type="audio/mpeg">
+  </audio>
+  <button id="audioToggle" class="audio-btn rounded-full bg-white shadow-soft p-3 hover:shadow-lg transition" aria-label="Toggle music">
+    <svg id="audioIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-ink"><path d="M3 10v4a1 1 0 001 1h3l3.5 3.5a1 1 0 001.7-.7V6.2a1 1 0 00-1.7-.7L7 9H4a1 1 0 00-1 1z"/><path d="M16.5 8.1a5 5 0 010 7.8M19 5a9 9 0 010 14"/></svg>
+  </button>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').addEventListener('click', ()=>{
+      const m = document.getElementById('mobileNav');
+      m.classList.toggle('hidden');
+    });
+
+    // Music Player Controls
+    const bgm = document.getElementById('bgm');
+    const audioToggle = document.getElementById('audioToggle');
+    const audioIcon = document.getElementById('audioIcon');
+    function updateAudioIcon(isPlaying){
+      audioIcon.innerHTML = isPlaying
+        ? '<path d="M14 6v12h4V6h-4zm-8 0v12h4V6H6z" />'
+        : '<path d="M8 5v14l11-7z" />';
+      if(isPlaying) {
+        audioToggle.querySelector('svg').innerHTML = '<path d="M14 6v12h4V6h-4zm-8 0v12h4V6H6z" />';
+      } else {
+        audioToggle.querySelector('svg').innerHTML = '<path d="M8 5v14l11-7z" />';
+      }
+    }
+    updateAudioIcon(false);
+    audioToggle.addEventListener('click', () => {
+      if (bgm.paused) { 
+        bgm.play().catch(e => console.error("Audio playback failed:", e)); 
+        updateAudioIcon(true);
+      } else { 
+        bgm.pause(); 
+        updateAudioIcon(false); 
+      }
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); observer.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Countdown — set your target camp start date/time here (local tz)
+    const target = new Date('2026-01-10T09:00:00+08:00').getTime();
+    const d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
+    setInterval(()=>{
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000*60*60*24)); diff -= days*24*60*60*1000;
+      const hrs  = Math.floor(diff / (1000*60*60)); diff -= hrs*60*60*1000;
+      const mins = Math.floor(diff / (1000*60)); diff -= mins*60*1000;
+      const secs = Math.floor(diff / 1000);
+      d.textContent = String(days).padStart(2,'0');
+      h.textContent = String(hrs).padStart(2,'0');
+      m.textContent = String(mins).padStart(2,'0');
+      s.textContent = String(secs).padStart(2,'0');
+    }, 1000);
+
+    // Lightbox for Gallery
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('#gallery img').forEach(img=>{
+      img.addEventListener('click',()=>{ lbImg.src = img.src; lb.style.display='flex'; });
+    });
+    lb.addEventListener('click',()=>{ lb.style.display='none'; lbImg.src=''; });
+
+    // Testimonials using localStorage
+    const form = document.getElementById('testimonialForm');
+    const commentsEl = document.getElementById('comments');
+    function loadComments(){
+      const data = JSON.parse(localStorage.getItem('testimonials')||'[]');
+      commentsEl.innerHTML = '';
+      if (data.length === 0) {
+        commentsEl.innerHTML = '<p class="text-center opacity-60">Be the first to leave a testimonial!</p>';
+      }
+      data.forEach(({name,msg,ts})=>{
+        const item = document.createElement('div');
+        item.className = 'p-4 bg-white rounded-xl border';
+        item.innerHTML = `<div class="font-semibold text-ink">${name}</div><div class="text-sm opacity-80 mt-1">“${msg}”</div><div class="text-xs mt-2 opacity-60">${new Date(ts).toLocaleDateString()}</div>`;
+        commentsEl.appendChild(item);
+      });
+    }
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const data = JSON.parse(localStorage.getItem('testimonials')||'[]');
+      data.unshift({ name, msg, ts: Date.now() });
+      localStorage.setItem('testimonials', JSON.stringify(data));
+      form.reset();
+      loadComments();
+    });
+    loadComments();
+  
+  var swiper = new Swiper(".mySwiper", {
+    spaceBetween: 30,
+    centeredSlides: true,
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+  });
+
+  </script>
+</body>
+</html>
